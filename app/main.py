@@ -34,6 +34,7 @@ Features:
 - Travel advisory information
 - File management
 - User management
+-SMTP is disabled in digital ocean for verifying emails-no emails verification.
 """,
     version="1.0.0",
     contact={
@@ -63,10 +64,10 @@ app.add_middleware(
 # ===============================
 # Include Routers
 # ===============================
-app.include_router(users.router, prefix="/v1", tags=["Users"])
-app.include_router(files.router, prefix="/v1", tags=["Files"])
-app.include_router(ai.router, prefix="/v1", tags=["AI"])
-app.include_router(travel.router, prefix="/v1", tags=["Travel"])
+app.include_router(users.router, prefix="/v1/users", tags=["Users"])
+app.include_router(files.router, prefix="/v1/files", tags=["Files"])
+app.include_router(ai.router, prefix="/v1/ai", tags=["AI"])
+app.include_router(travel.router, prefix="/v1/travel", tags=["Travel"])
 
 # ===============================
 # Exception Handlers
