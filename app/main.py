@@ -2,6 +2,7 @@ from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from fastapi.middleware.cors import CORSMiddleware
 import logging
 
 # Import routers
@@ -26,7 +27,7 @@ logger.addHandler(handler)
 app = FastAPI(
     title="PAWA AI API",
     description="""
-AI-powered travel advisory and automation API.
+AI-powered travel advisory and automation API by Samuel Mwangangi.
 
 Features:
 - AI Responses
@@ -43,6 +44,20 @@ Features:
     docs_url="/docs",       # Swagger UI
     redoc_url="/redoc",     # Alternative docs
     openapi_url="/openapi.json"
+)
+
+
+origins = [
+    "http://localhost:3000",
+    "https://pawaapi.herilinktech.com",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 # ===============================
