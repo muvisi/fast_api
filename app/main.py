@@ -51,7 +51,7 @@ Features:
 origins = [
     "http://localhost:3000",
     "https://pawaapi.herilinktech.com",
-    "https://pawait-ai-vu8r.vercel.app",
+    "https://pawait-ai-zsrd.vercel.app",
     "https://pawait.herilinktech.com"
 ]
 
