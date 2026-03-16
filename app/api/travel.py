@@ -10,7 +10,7 @@ from app.services.openai_service import get_travel_advice
 from app.schemas.travel import TravelRequirementResponse
 from app.models.travel import TravelHistory # Make sure this is created
 import json
-router = APIRouter(prefix="/travel", tags=["travel"])
+router = APIRouter()
 
 class TravelQuery(BaseModel):
     query: str

@@ -3,7 +3,7 @@ from app.services.openai_service import get_formatted_ai_response
 from app.schemas.ai import AIResponse
 from pydantic import BaseModel
 
-router = APIRouter(prefix="/ai", tags=["ai"])
+router = APIRouter()
 
 class QueryRequest(BaseModel):
     question: str 

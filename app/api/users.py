@@ -4,7 +4,7 @@ from app import crud, schemas
 from app.database import get_db
 from app.auth.jwt import create_access_token
 
-router = APIRouter(prefix="/users", tags=["users"])
+router = APIRouter()
 
 @router.post("/signup", response_model=schemas.UserRead)
 def signup(user: schemas.UserCreate, db: Session = Depends(get_db)):
